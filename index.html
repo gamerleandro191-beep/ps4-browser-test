@@ -1,0 +1,93 @@
+
+
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>PS4 14.04 Browser Test</title>
+
+<style>
+
+body {
+
+    background: #081426;
+
+    color: white;
+
+    font-family: Arial, sans-serif;
+
+    padding: 30px;
+
+}
+
+button {
+
+    background: #0066ff;
+
+    color: white;
+
+    padding: 15px;
+
+    border: none;
+
+    border-radius: 8px;
+
+}
+
+pre {
+
+    white-space: pre-wrap;
+
+    line-height: 1.8;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>PS4 Browser Test</h1>
+
+<button onclick="testar()">Iniciar diagnóstico</button>
+
+<pre id="resultado"></pre>
+
+<script>
+
+function testar() {
+
+    var dados = [
+
+        "Navegador: " + navigator.userAgent,
+
+        "Plataforma: " + navigator.platform,
+
+        "Resolução: " + screen.width + "x" + screen.height,
+
+        "JavaScript: OK",
+
+        "WebAssembly: " + (typeof WebAssembly !== "undefined"),
+
+        "WebGL: " + (!!window.WebGLRenderingContext),
+
+        "Cookies: " + navigator.cookieEnabled
+
+    ];
+
+    document.getElementById("resultado").textContent =
+
+        dados.join("\n");
+
+}
+
+</script>
+
+</body>
+
+</html>
